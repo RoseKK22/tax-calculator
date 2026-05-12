@@ -1,0 +1,117 @@
+<view class="page">
+  <!-- Salary Input -->
+  <view class="card input-card">
+    <text class="section-title">税前月薪</text>
+    <view class="salary-row">
+      <text class="currency">¥</text>
+      <input class="salary-input" type="digit" value="{{grossStr}}" placeholder="0" bindinput="onGrossInput" />
+    </view>
+    <view class="presets">
+      <view class="preset {{gross === item.value ? 'active' : ''}}" wx:for="{{presets}}" wx:key="value" bindtap="setGross" data-val="{{item.value}}">
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Fund Rate -->
+  <view class="card">
+    <text class="section-title">公积金比例</text>
+    <view class="rate-row">
+      <view class="rate {{fundRate === item.value ? 'active' : ''}}" wx:for="{{fundRates}}" wx:key="value" bindtap="setRate" data-val="{{item.value}}">
+        <text>{{item.label}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Warning -->
+  <view class="warning-card" wx:if="{{showWarning}}">
+    <text class="warn-icon">⚠️</text>
+    <view class="warn-body">
+      <text class="warn-title">月薪低于社保基数下限（{{ssMin}}元）</text>
+      <text class="warn-text">按法规仍需按下限缴纳五险一金</text>
+    </view>
+  </view>
+
+  <!-- Result -->
+  <view class="card result-card" wx:if="{{result}}">
+    <view class="hero">
+      <text class="hero-label">税后到手</text>
+      <view class="hero-amount">
+        <text class="hero-yuan">¥</text>
+        <text class="hero-int">{{netInt}}</text>
+        <text class="hero-dec">.{{netDec}}</text>
+      </view>
+    </view>
+
+    <view class="stats">
+      <view class="stat stat-ss">
+        <text class="stat-val">{{result.totalSocialSecurity + result.totalHousingFund >= 10000 ? (result.totalSocialSecurity + result.totalHousingFund)/10000 + '万' : result.totalSocialSecurity + result.totalHousingFund}}</text>
+        <text class="stat-label">五险一金</text>
+      </view>
+      <view class="stat stat-tax">
+        <text class="stat-val">{{result.iit >= 10000 ? result.iit/10000 + '万' : result.iit}}</text>
+        <text class="stat-label">个税</text>
+      </view>
+      <view class="stat stat-cost">
+        <text class="stat-val">{{result.companyTotalCost >= 10000 ? result.companyTotalCost/10000 + '万' : result.companyTotalCost}}</text>
+        <text class="stat-label">公司成本</text>
+      </view>
+    </view>
+
+    <view class="detail-section" wx:if="{{showDetail}}">
+      <view class="detail-row">
+        <text class="d-label">养老保险（8%）</text>
+        <text class="d-val">{{result.pension}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="d-label">医疗保险（2%）</text>
+        <text class="d-val">{{result.medical}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="d-label">失业保险（0.2%）</text>
+        <text class="d-val">{{result.unemployment}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="d-label">公积金 个人</text>
+        <text class="d-val fund">{{result.housingFundPersonal}}</text>
+      </view>
+      <view class="detail-row">
+        <text class="d-label">公积金 公司</text>
+        <text class="d-val fund-light">{{result.housingFundCompany}}</text>
+      </view>
+    </view>
+
+    <view class="toggle" bindtap="toggleDetail">
+      <text>{{showDetail ? '收起明细' : '展开明细'}}</text>
+    </view>
+  </view>
+
+  <!-- Strategy -->
+  <view class="card" wx:if="{{strategyAdvicesFiltered.length > 0}}">
+    <text class="section-title">公积金策略</text>
+    <view class="tip">
+      <text>💡 提高至12%：到手减少但个人总财富（含公司匹配）增加</text>
+    </view>
+    <view class="strategy-table">
+      <view class="s-row s-header">
+        <text class="s-c1">比例</text>
+        <text class="s-c2">到手变化</text>
+        <text class="s-c3">总财富变化</text>
+      </view>
+      <view class="s-row {{item.isHighlight ? 's-highlight' : ''}}" wx:for="{{strategyAdvicesFiltered}}" wx:key="suggestedRate">
+        <text class="s-c1 strong">{{item.rateLabel}}</text>
+        <text class="s-c2 {{item.takeHomeClass}}">{{item.takeHomeLabel}}</text>
+        <text class="s-c3 {{item.wealthClass}}">{{item.wealthLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- Nav -->
+  <view class="nav-btn" bindtap="goAdvanced">
+    <text>年终奖优化 →</text>
+  </view>
+
+  <view class="footer">
+    <text>广州 2026 · 仅供参考</text>
+  </view>
+</view>

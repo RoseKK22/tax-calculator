@@ -1,0 +1,51 @@
+{
+  "city": "guangzhou",
+  "year": 2026,
+  "notes": "2026年广州社保公积金参数。若官方未公布则沿用2025年数据。上限/下限为参考值，以官方公布为准。",
+  "socialSecurity": {
+    "pension": { "personal": 0.08, "company": 0.16 },
+    "medical": { "personal": 0.02, "company": 0.055 },
+    "unemployment": { "personal": 0.002, "company": 0.008 },
+    "injury": { "personal": 0, "company": 0.003 },
+    "maternity": { "personal": 0, "company": 0.0085 },
+    "baseMin": 5284,
+    "baseMax": 26421
+  },
+  "housingFund": {
+    "rateMin": 0.05,
+    "rateMax": 0.12,
+    "rateDefault": 0.05,
+    "baseMin": 2300,
+    "baseMax": 39579
+  },
+  "iit": {
+    "threshold": 5000,
+    "annualThreshold": 60000,
+    "specialDeductions": {
+      "childrenEducation": 2000,
+      "continuingEducation": 400,
+      "housingLoanInterest": 1000,
+      "housingRent": 1500,
+      "elderlySupport": 2000,
+      "infantCare": 2000
+    },
+    "brackets": [
+      { "max": 36000, "rate": 0.03, "quickDeduction": 0 },
+      { "max": 144000, "rate": 0.10, "quickDeduction": 2520 },
+      { "max": 300000, "rate": 0.20, "quickDeduction": 16920 },
+      { "max": 420000, "rate": 0.25, "quickDeduction": 31920 },
+      { "max": 660000, "rate": 0.30, "quickDeduction": 52920 },
+      { "max": 960000, "rate": 0.35, "quickDeduction": 85920 },
+      { "max": null, "rate": 0.45, "quickDeduction": 181920 }
+    ],
+    "bonusBrackets": [
+      { "max": 3000, "rate": 0.03, "quickDeduction": 0 },
+      { "max": 12000, "rate": 0.10, "quickDeduction": 210 },
+      { "max": 25000, "rate": 0.20, "quickDeduction": 1410 },
+      { "max": 35000, "rate": 0.25, "quickDeduction": 2660 },
+      { "max": 55000, "rate": 0.30, "quickDeduction": 4410 },
+      { "max": 80000, "rate": 0.35, "quickDeduction": 7160 },
+      { "max": null, "rate": 0.45, "quickDeduction": 15160 }
+    ]
+  }
+}

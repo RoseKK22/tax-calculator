@@ -1,0 +1,13 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/advanced/advanced"
+  ],
+  "window": {
+    "navigationBarTitleText": "个税计算器",
+    "navigationBarBackgroundColor": "#6366f1",
+    "navigationBarTextStyle": "white",
+    "backgroundColor": "#f0f2f7"
+  },
+  "sitemapLocation": "sitemap.json"
+}

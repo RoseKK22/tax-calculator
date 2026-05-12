@@ -1,0 +1,17 @@
+@import "tailwindcss";
+
+* { box-sizing: border-box; }
+
+body {
+  font-family: 'Inter', 'SF Pro Display', 'PingFang SC', system-ui, sans-serif;
+  background: linear-gradient(135deg, #f0f4ff 0%, #f8fafc 50%, #f0f4ff 100%);
+  min-height: 100vh;
+  color: #1e293b;
+  -webkit-font-smoothing: antialiased;
+  margin: 0;
+}
+
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+input[type="number"] { -moz-appearance: textfield; }
+input:focus { outline: none; }

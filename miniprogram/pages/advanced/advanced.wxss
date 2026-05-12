@@ -1,0 +1,106 @@
+.page { padding-top: 24rpx; padding-bottom: 60rpx; }
+
+.card {
+  background: #fff;
+  border-radius: 24rpx;
+  padding: 32rpx;
+  margin: 0 24rpx 20rpx;
+  box-shadow: 0 2rpx 16rpx rgba(0,0,0,0.04);
+}
+
+.section-title {
+  font-size: 26rpx;
+  font-weight: 600;
+  color: #64748b;
+  letter-spacing: 2rpx;
+}
+
+/* Input */
+.input-card { text-align: center; }
+.bonus-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  margin-top: 8rpx;
+}
+.currency { font-size: 56rpx; font-weight: 300; color: #94a3b8; }
+.bonus-input {
+  font-size: 88rpx;
+  font-weight: 800;
+  color: #1e293b;
+  text-align: center;
+  min-width: 120rpx;
+  max-width: 360rpx;
+  height: 120rpx;
+}
+.hint { font-size: 24rpx; color: #94a3b8; margin-top: 12rpx; display: block; }
+
+/* Compare */
+.compare {
+  border: 1rpx solid #e2e8f0;
+  border-radius: 16rpx;
+  overflow: hidden;
+  margin-top: 16rpx;
+}
+.c-header { display: flex; background: #f0f2f7; padding: 6rpx; gap: 6rpx; }
+.c-label { flex: 1; }
+.c-method {
+  flex: 1;
+  text-align: center;
+  padding: 10rpx 0;
+  border-radius: 12rpx;
+  font-size: 24rpx;
+  font-weight: 600;
+  color: #64748b;
+}
+.c-method.active { background: #6366f1; color: #fff; }
+.c-row { display: flex; padding: 16rpx; border-top: 1rpx solid #f1f5f9; align-items: center; }
+.c-label { font-size: 26rpx; color: #64748b; }
+.c-val { flex: 1; text-align: center; font-size: 28rpx; font-weight: 600; color: #1e293b; }
+.c-result { background: #f8fafc; }
+.c-val.big { font-size: 32rpx; }
+.c-val.win { color: #10b981; }
+
+.rec {
+  background: #ecfdf5;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  margin-top: 16rpx;
+  font-size: 26rpx;
+  color: #065f46;
+  line-height: 1.5;
+}
+
+.trap {
+  background: #fef2f2;
+  padding: 20rpx;
+  border-radius: 12rpx;
+  margin-top: 12rpx;
+  font-size: 26rpx;
+  color: #991b1b;
+  line-height: 1.5;
+}
+
+/* Trap ref */
+.subtitle { font-size: 24rpx; color: #94a3b8; margin-top: 4rpx; display: block; }
+.trap-list { margin-top: 16rpx; }
+.trap-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 16rpx 0;
+  border-top: 1rpx solid #f1f5f9;
+}
+.trap-row:first-child { border-top: none; }
+.trap-range { font-size: 26rpx; font-weight: 600; color: #ef4444; }
+.trap-advice { font-size: 24rpx; color: #94a3b8; }
+
+/* Back */
+.back-btn {
+  margin: 0 24rpx;
+  padding: 28rpx;
+  border-radius: 24rpx;
+  border: 2rpx solid #e2e8f0;
+  text-align: center;
+  font-size: 28rpx;
+  color: #64748b;
+}

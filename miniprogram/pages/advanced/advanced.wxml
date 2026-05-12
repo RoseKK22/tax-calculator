@@ -1,0 +1,57 @@
+<view class="page">
+  <!-- Bonus Input -->
+  <view class="card input-card">
+    <text class="section-title">年终奖金额</text>
+    <view class="bonus-row">
+      <text class="currency">¥</text>
+      <input class="bonus-input" type="digit" value="{{bonusStr}}" placeholder="0" bindinput="onBonusInput" />
+    </view>
+    <text class="hint">参考月薪：{{monthlyGross > 0 ? '¥' + monthlyGross : '请在首页先填写月薪'}}</text>
+  </view>
+
+  <!-- Bonus Result -->
+  <view class="card result-card" wx:if="{{result}}">
+    <text class="section-title">计税对比</text>
+    <view class="compare">
+      <view class="c-header">
+        <text class="c-label"></text>
+        <text class="c-method active">单独计税</text>
+        <text class="c-method">合并计税</text>
+      </view>
+      <view class="c-row">
+        <text class="c-label">应交个税</text>
+        <text class="c-val">{{result.separateTaxLabel}}</text>
+        <text class="c-val">{{result.mergedTaxLabel}}</text>
+      </view>
+      <view class="c-row c-result">
+        <text class="c-label">到手奖金</text>
+        <text class="c-val big {{result.separateIsWinner ? 'win' : ''}}">{{result.separateNetLabel}}</text>
+        <text class="c-val big {{result.mergedIsWinner ? 'win' : ''}}">{{result.mergedNetLabel}}</text>
+      </view>
+    </view>
+
+    <view class="rec">
+      <text>✅ {{result.recLabel}}</text>
+    </view>
+
+    <view class="trap" wx:if="{{result.trapWarning && result.trapWarning.inTrap}}">
+      <text>⚠️ {{result.trapWarning.message}}</text>
+    </view>
+  </view>
+
+  <!-- Trap Reference -->
+  <view class="card">
+    <text class="section-title">陷阱区间速查</text>
+    <text class="subtitle">年终奖超过临界点，多发反而到手更少</text>
+    <view class="trap-list">
+      <view class="trap-row" wx:for="{{traps}}" wx:key="trapLowerBound">
+        <text class="trap-range">{{item.rangeLabel}}</text>
+        <text class="trap-advice">{{item.adviceLabel}}</text>
+      </view>
+    </view>
+  </view>
+
+  <view class="back-btn" bindtap="goBack">
+    <text>← 返回月薪计算</text>
+  </view>
+</view>
